@@ -1,0 +1,683 @@
+{
+  "info": {
+    "name": "South African Library API",
+    "description": "Complete API collection for the South African Library Management System with authentication, CRUD operations, and business workflows.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5284/api",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "REPLACE_WITH_ACTUAL_API_KEY",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup & Authentication",
+      "item": [
+        {
+          "name": "Get Staff API Key (Admin Required)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1/api-key",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "1", "api-key"]
+            },
+            "description": "Get API key for staff member ID 1 (Thabo Mthembu - Admin). Use this key for subsequent requests."
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/profile",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "profile"]
+            },
+            "description": "Get current authenticated user's profile information."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books Management",
+      "item": [
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books?page=1&pageSize=10",
+              "host": ["{{base_url}}"],
+              "path": ["books"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Retrieve all books with pagination."
+          }
+        },
+        {
+          "name": "Get Book by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/1",
+              "host": ["{{base_url}}"],
+              "path": ["books", "1"]
+            },
+            "description": "Get specific book by ID."
+          }
+        },
+        {
+          "name": "Search Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/search?searchTerm=mandela",
+              "host": ["{{base_url}}"],
+              "path": ["books", "search"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "mandela"
+                }
+              ]
+            },
+            "description": "Search books by title, author, ISBN, or genre."
+          }
+        },
+        {
+          "name": "Create New Book (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kaffir Boy\",\n  \"author\": \"Mark Mathabane\",\n  \"isbn\": \"9780451159861\",\n  \"publicationYear\": 1986,\n  \"genre\": \"Autobiography\",\n  \"totalCopies\": 3,\n  \"availableCopies\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": ["{{base_url}}"],
+              "path": ["books"]
+            },
+            "description": "Create a new book (Admin role required)."
+          }
+        },
+        {
+          "name": "Update Book (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kaffir Boy: An Autobiography\",\n  \"author\": \"Mark Mathabane\",\n  \"isbn\": \"9780451159861\",\n  \"publicationYear\": 1986,\n  \"genre\": \"Autobiography\",\n  \"totalCopies\": 5,\n  \"availableCopies\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books/1",
+              "host": ["{{base_url}}"],
+              "path": ["books", "1"]
+            },
+            "description": "Update an existing book (Admin role required)."
+          }
+        },
+        {
+          "name": "Delete Book (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/1",
+              "host": ["{{base_url}}"],
+              "path": ["books", "1"]
+            },
+            "description": "Delete a book (Admin role required)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members Management",
+      "item": [
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members?page=1&pageSize=10",
+              "host": ["{{base_url}}"],
+              "path": ["members"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Retrieve all members with pagination."
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/1",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1"]
+            },
+            "description": "Get specific member by ID."
+          }
+        },
+        {
+          "name": "Search Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/search?searchTerm=lerato",
+              "host": ["{{base_url}}"],
+              "path": ["members", "search"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "lerato"
+                }
+              ]
+            },
+            "description": "Search members by name, email, city, or province."
+          }
+        },
+        {
+          "name": "Create New Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sipho Radebe\",\n  \"borrowedBooks\": \"\",\n  \"email\": \"sipho.radebe@email.com\",\n  \"phoneNumber\": \"0835551234\",\n  \"address\": \"45 Church Street\",\n  \"city\": \"Pretoria\",\n  \"province\": \"Gauteng\",\n  \"outstandingFees\": 0,\n  \"currentBookCount\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/members",
+              "host": ["{{base_url}}"],
+              "path": ["members"]
+            },
+            "description": "Create a new library member."
+          }
+        },
+        {
+          "name": "Update Member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sipho Radebe\",\n  \"borrowedBooks\": \"Long Walk to Freedom\",\n  \"email\": \"sipho.radebe@email.com\",\n  \"phoneNumber\": \"0835551234\",\n  \"address\": \"45 Church Street\",\n  \"city\": \"Pretoria\",\n  \"province\": \"Gauteng\",\n  \"outstandingFees\": 0,\n  \"currentBookCount\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/members/1",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1"]
+            },
+            "description": "Update an existing member."
+          }
+        },
+        {
+          "name": "Delete Member (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/1",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1"]
+            },
+            "description": "Delete a member (Admin role required)."
+          }
+        },
+        {
+          "name": "Update Member Fees",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "50.00"
+            },
+            "url": {
+              "raw": "{{base_url}}/members/1/fees",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1", "fees"]
+            },
+            "description": "Update member fees (Admin and Librarian roles required)."
+          }
+        },
+        {
+          "name": "Update Borrowed Books",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\"Long Walk to Freedom, Cry, the Beloved Country\""
+            },
+            "url": {
+              "raw": "{{base_url}}/members/1/borrowed-books",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1", "borrowed-books"]
+            },
+            "description": "Update member's borrowed books list (Admin and Librarian roles required)."
+          }
+        },
+        {
+          "name": "Borrow Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/1/borrow/Long Walk to Freedom",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1", "borrow", "Long Walk to Freedom"]
+            },
+            "description": "Simulate borrowing a book (Admin and Librarian roles required)."
+          }
+        },
+        {
+          "name": "Return Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/1/return/Long Walk to Freedom",
+              "host": ["{{base_url}}"],
+              "path": ["members", "1", "return", "Long Walk to Freedom"]
+            },
+            "description": "Simulate returning a book (Admin and Librarian roles required)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff Management",
+      "item": [
+        {
+          "name": "Get All Staff (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff?page=1&pageSize=10",
+              "host": ["{{base_url}}"],
+              "path": ["staff"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Retrieve all staff members (Admin only)."
+          }
+        },
+        {
+          "name": "Get Staff by ID (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "1"]
+            },
+            "description": "Get specific staff member by ID (Admin only)."
+          }
+        },
+        {
+          "name": "Search Staff (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/search?searchTerm=zanele",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "search"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "zanele"
+                }
+              ]
+            },
+            "description": "Search staff members by name, email, employee number, department, or role (Admin only)."
+          }
+        },
+        {
+          "name": "Create New Staff (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Zanele Mlambo\",\n  \"role\": \"Librarian\",\n  \"employeeNumber\": \"LIB004\",\n  \"email\": \"zanele.mlambo@nclibrary.co.za\",\n  \"phoneNumber\": \"0418765432\",\n  \"department\": \"Children's Section\",\n  \"jobRole\": \"Junior Librarian\",\n  \"performanceReview\": \"Good\",\n  \"availability\": \"Full-time\",\n  \"apiKey\": \"\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/staff",
+              "host": ["{{base_url}}"],
+              "path": ["staff"]
+            },
+            "description": "Create a new staff member (Admin only)."
+          }
+        },
+        {
+          "name": "Update Staff (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Zanele Mlambo\",\n  \"role\": \"Senior Librarian\",\n  \"employeeNumber\": \"LIB004\",\n  \"email\": \"zanele.mlambo@nclibrary.co.za\",\n  \"phoneNumber\": \"0418765432\",\n  \"department\": \"Children's Section\",\n  \"jobRole\": \"Senior Librarian\",\n  \"performanceReview\": \"Excellent\",\n  \"availability\": \"Full-time\",\n  \"apiKey\": \"\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "1"]
+            },
+            "description": "Update an existing staff member (Admin only)."
+          }
+        },
+        {
+          "name": "Delete Staff (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "1"]
+            },
+            "description": "Deactivate a staff member (Admin only)."
+          }
+        },
+        {
+          "name": "Get Staff API Key (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1/api-key",
+              "host": ["{{base_url}}"],
+              "path": ["staff", "1", "api-key"]
+            },
+            "description": "Get API key for a staff member (Admin only)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Testing Workflows",
+      "item": [
+        {
+          "name": "Authentication Error Test",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": ["{{base_url}}"],
+              "path": ["books"]
+            },
+            "description": "Test request without API key (should return 401 Unauthorized)."
+          }
+        },
+        {
+          "name": "Invalid Data Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/members",
+              "host": ["{{base_url}}"],
+              "path": ["members"]
+            },
+            "description": "Test request with invalid data (should return 400 Bad Request with validation errors)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Chatbot",
+      "item": [
+        {
+          "name": "Chat with AI Assistant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Recommend some fiction books\",\n  \"userContext\": \"student\",\n  \"memberId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chatbot/chat",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "chat"]
+            },
+            "description": "Send a message to the AI chatbot for book recommendations and library assistance."
+          }
+        },
+        {
+          "name": "Get Book Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chatbot/recommendations?query=fiction&memberId=1",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "recommendations"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "fiction"
+                },
+                {
+                  "key": "memberId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get book recommendations based on query and optional member ID."
+          }
+        },
+        {
+          "name": "Get South African Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chatbot/south-african-books",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "south-african-books"]
+            },
+            "description": "Get curated list of South African literature recommendations."
+          }
+        },
+        {
+          "name": "Get Chatbot Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chatbot/info",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "info"]
+            },
+            "description": "Get information about chatbot capabilities and features."
+          }
+        },
+        {
+          "name": "Get Chatbot Help",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chatbot/help",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "help"]
+            },
+            "description": "Get help information and example queries for the chatbot."
+          }
+        },
+        {
+          "name": "Ask About Library Hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What are your library hours?\",\n  \"userContext\": \"visitor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chatbot/chat",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "chat"]
+            },
+            "description": "Ask the chatbot about library hours and general information."
+          }
+        },
+        {
+          "name": "Ask for South African Authors",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Suggest books by South African authors\",\n  \"userContext\": \"researcher\",\n  \"memberId\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chatbot/chat",
+              "host": ["{{base_url}}"],
+              "path": ["chatbot", "chat"]
+            },
+            "description": "Request recommendations for South African literature."
+          }
+        }
+      ]
+    }
+  ]
+}

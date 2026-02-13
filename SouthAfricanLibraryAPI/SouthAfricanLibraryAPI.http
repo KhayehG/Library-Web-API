@@ -1,0 +1,6 @@
+@SouthAfricanLibraryAPI_HostAddress = http://localhost:5284
+
+GET {{SouthAfricanLibraryAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
